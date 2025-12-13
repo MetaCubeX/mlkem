@@ -1,4 +1,5 @@
 # MLKEM
+[![Go Reference](https://pkg.go.dev/badge/github.com/metacubex/mlkem.svg)](https://pkg.go.dev/github.com/metacubex/mlkem)
 
 backport mlkem for go1.20+
 
