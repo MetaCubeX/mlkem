@@ -302,27 +302,6 @@ func kemKeyGen(dk *DecapsulationKey768, d, z *[32]byte) {
 	H.Sum(dk.h[:0])
 }
 
-// kemPCT performs a Pairwise Consistency Test per FIPS 140-3 IG 10.3.A
-// Additional Comment 1: "For key pairs generated for use with approved KEMs in
-// FIPS 203, the PCT shall consist of applying the encapsulation key ek to
-// encapsulate a shared secret K leading to ciphertext c, and then applying
-// decapsulation key dk to retrieve the same shared secret K. The PCT passes if
-// the two shared secret K values are equal. The PCT shall be performed either
-// when keys are generated/imported, prior to the first exportation, or prior to
-// the first operational use (if not exported before the first use)."
-func kemPCT(dk *DecapsulationKey768) error {
-	ek := dk.EncapsulationKey()
-	K, c := ek.Encapsulate()
-	K1, err := dk.Decapsulate(c)
-	if err != nil {
-		return err
-	}
-	if subtle.ConstantTimeCompare(K, K1) != 1 {
-		return errors.New("mlkem: PCT failed")
-	}
-	return nil
-}
-
 // Encapsulate generates a shared key and an associated ciphertext from an
 // encapsulation key, drawing random bytes from a DRBG.
 //
