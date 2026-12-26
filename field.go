@@ -8,7 +8,7 @@ import (
 	"encoding/binary"
 	"errors"
 
-	"golang.org/x/crypto/sha3"
+	"github.com/metacubex/sha3/sha3"
 )
 
 // fieldElement is an integer modulo q, an element of ℤ_q. It is always reduced.

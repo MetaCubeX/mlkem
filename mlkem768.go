@@ -29,7 +29,7 @@ import (
 	"crypto/subtle"
 	"errors"
 
-	"golang.org/x/crypto/sha3"
+	"github.com/metacubex/sha3/sha3"
 )
 
 const (

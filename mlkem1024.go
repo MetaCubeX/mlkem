@@ -8,7 +8,7 @@ import (
 	"crypto/subtle"
 	"errors"
 
-	"golang.org/x/crypto/sha3"
+	"github.com/metacubex/sha3/sha3"
 )
 
 // A DecapsulationKey1024 is the secret key used to decapsulate a shared key from a

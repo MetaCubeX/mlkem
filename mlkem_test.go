@@ -14,7 +14,7 @@ import (
 	"github.com/metacubex/mlkem"
 	. "github.com/metacubex/mlkem"
 	"github.com/metacubex/mlkem/mlkemtest"
-	"golang.org/x/crypto/sha3"
+	"github.com/metacubex/sha3/sha3"
 )
 
 type encapsulationKey interface {
