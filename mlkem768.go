@@ -25,7 +25,7 @@ package mlkem
 
 import (
 	"bytes"
-	drbg "crypto/rand"
+	"crypto/rand"
 	"crypto/subtle"
 	"errors"
 
@@ -164,7 +164,7 @@ type decryptionKey struct {
 }
 
 // GenerateKey768 generates a new decapsulation key, drawing random bytes from
-// a DRBG. The decapsulation key must be kept secret.
+// a secure source. The decapsulation key must be kept secret.
 func GenerateKey768() (*DecapsulationKey768, error) {
 	// The actual logic is in a separate function to outline this allocation.
 	dk := &DecapsulationKey768{}
@@ -175,9 +175,13 @@ func GenerateKey768() (*DecapsulationKey768, error) {
 
 func generateKey(dk *DecapsulationKey768) (*DecapsulationKey768, error) {
 	var d [32]byte
-	drbg.Read(d[:])
+	if _, err := rand.Read(d[:]); err != nil {
+		return nil, err
+	}
 	var z [32]byte
-	drbg.Read(z[:])
+	if _, err := rand.Read(z[:]); err != nil {
+		return nil, err
+	}
 	kemKeyGen(dk, &d, &z)
 	return dk, nil
 }
@@ -252,7 +256,9 @@ func TestingOnlyNewDecapsulationKey768(b []byte) (*DecapsulationKey768, error) {
 	// that avoids returning a broken key vs a random key if this function is
 	// called in contravention of the TestingOnlyNewDecapsulationKey768 function
 	// comment advising against it.
-	drbg.Read(dk.d[:])
+	if _, err := rand.Read(dk.d[:]); err != nil {
+		return nil, err
+	}
 
 	return dk, nil
 }
@@ -308,7 +314,7 @@ func kemKeyGen(dk *DecapsulationKey768, d, z *[32]byte) {
 }
 
 // Encapsulate generates a shared key and an associated ciphertext from an
-// encapsulation key, drawing random bytes from a DRBG.
+// encapsulation key, drawing random bytes from a secure source.
 //
 // The shared key must be kept secret.
 func (ek *EncapsulationKey768) Encapsulate() (sharedKey, ciphertext []byte) {
@@ -320,7 +326,9 @@ func (ek *EncapsulationKey768) Encapsulate() (sharedKey, ciphertext []byte) {
 
 func (ek *EncapsulationKey768) encapsulate(cc *[CiphertextSize768]byte) (sharedKey, ciphertext []byte) {
 	var m [messageSize]byte
-	drbg.Read(m[:])
+	if _, err := rand.Read(m[:]); err != nil {
+		panic("mlkem: crypto/rand failed: " + err.Error())
+	}
 	return kemEncaps(cc, ek, &m)
 }
 
